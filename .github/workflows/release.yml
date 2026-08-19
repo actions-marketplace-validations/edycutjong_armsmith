@@ -47,7 +47,7 @@ jobs:
       released: ${{ steps.semrel.outputs.released }}
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v3.7.0
         with:
           ref: main
           # Full history + tags: semantic-release derives the next version from
@@ -109,7 +109,7 @@ jobs:
     permissions:
       id-token: write        # required for Trusted Publishing
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v3.7.0
         with:
           ref: main
           fetch-depth: 0
