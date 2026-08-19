@@ -21,7 +21,7 @@ jobs:
     name: "Stage 2 · Secret scanning (TruffleHog)"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v3.7.0
         with:
           fetch-depth: 0   # full history so rotated/committed secrets are caught
       - name: TruffleHog verified-secret scan
@@ -44,7 +44,7 @@ jobs:
         python-version: ["3.11", "3.12"]
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v3.7.0
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
@@ -88,7 +88,7 @@ jobs:
     needs: [test]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v3.7.0
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -127,7 +127,7 @@ jobs:
     name: "Stage 5 · Live Arm reproduce gate (native arm64)"
     runs-on: ubuntu-24.04-arm
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v3.7.0
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
